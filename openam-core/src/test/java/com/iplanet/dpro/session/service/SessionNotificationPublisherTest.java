@@ -145,7 +145,7 @@ public class SessionNotificationPublisherTest {
                 System.currentTimeMillis()));
 
         // Then
-        verifyZeroInteractions(notificationBroker);
+        verifyNoInteractions(notificationBroker);
     }
 
     private List<JsonValue> fireSessionEvent(SessionEventType sessionEventType) {

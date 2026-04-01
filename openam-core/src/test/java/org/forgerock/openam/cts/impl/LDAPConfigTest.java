@@ -17,80 +17,75 @@ package org.forgerock.openam.cts.impl;
 
 import com.iplanet.am.util.SystemProperties;
 import org.forgerock.opendj.ldap.DN;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PowerMockIgnore;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.testng.PowerMockTestCase;
-import org.testng.annotations.BeforeMethod;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.testng.annotations.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Matchers.*;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNotEquals;
 
 /**
  * @author robert.wapshott@forgerock.com
  */
-@PrepareForTest(SystemProperties.class)
-@PowerMockIgnore("jdk.internal.reflect.*")
-public class LDAPConfigTest extends PowerMockTestCase {
-
-    private LDAPConfig config;
+public class LDAPConfigTest {
 
     @Test
     public void shouldIndicateHasChanged() {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get("test-root-suffix")).willReturn("badger");
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get("test-root-suffix")).thenReturn("badger");
 
-        LDAPConfig config = new TestLDAPConfig();
+            LDAPConfig config = new TestLDAPConfig();
 
-        // Then
-        assertThat(config.hasChanged()).isTrue();
+            // Then
+            assertThat(config.hasChanged()).isTrue();
+        }
     }
 
     @Test
     public void shouldIndicateHasNotChanged() {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get("test-root-suffix")).willReturn(null);
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get("test-root-suffix")).thenReturn(null);
 
-        LDAPConfig config = new TestLDAPConfig();
+            LDAPConfig config = new TestLDAPConfig();
 
-        // Then
-        assertThat(config.hasChanged()).isFalse();
+            // Then
+            assertThat(config.hasChanged()).isFalse();
+        }
     }
 
     @Test
     public void shouldReturnDefaultRootSuffix() {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get("test-root-suffix")).willReturn(null);
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get("test-root-suffix")).thenReturn(null);
 
-        LDAPConfig config = new TestLDAPConfig();
+            LDAPConfig config = new TestLDAPConfig();
 
-        DN defaultRootSuffix = config.getDefaultRootSuffix();
-        DN returnedRootSuffix = config.getTokenStoreRootSuffix();
+            DN defaultRootSuffix = config.getDefaultRootSuffix();
+            DN returnedRootSuffix = config.getTokenStoreRootSuffix();
 
-        // Then
-        assertEquals(defaultRootSuffix, returnedRootSuffix);
+            // Then
+            assertEquals(defaultRootSuffix, returnedRootSuffix);
+        }
     }
 
     @Test
     public void shouldReturnExternalRootSuffix() {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get("test-root-suffix")).willReturn("dc=google,dc=com");
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get("test-root-suffix")).thenReturn("dc=google,dc=com");
 
-        LDAPConfig config = new TestLDAPConfig();
+            LDAPConfig config = new TestLDAPConfig();
 
-        DN defaultRootSuffix = config.getDefaultRootSuffix();
-        DN returnedRootSuffix = config.getTokenStoreRootSuffix();
+            DN defaultRootSuffix = config.getDefaultRootSuffix();
+            DN returnedRootSuffix = config.getTokenStoreRootSuffix();
 
-        // Then
-        assertNotEquals(defaultRootSuffix, returnedRootSuffix);
+            // Then
+            assertNotEquals(defaultRootSuffix, returnedRootSuffix);
+        }
     }
 
     private static class TestLDAPConfig extends LDAPConfig {

@@ -17,7 +17,7 @@ package org.forgerock.openam.idrepo.ldap;
 
 import com.sun.identity.idm.IdRepoListener;
 import org.forgerock.openam.utils.MapHelper;
-import org.powermock.api.mockito.PowerMockito;
+import org.mockito.Mockito;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -48,7 +48,7 @@ public class PSearchRepoTest  extends IdRepoTestBase {
 
     @Test(dependsOnMethods = "addListenerNoPSearch", expectedExceptions = IllegalStateException.class)
     public void exceptionListenerAlreadyExists() {
-        IdRepoListener newIdRepoListener = PowerMockito.mock(IdRepoListener.class);
+        IdRepoListener newIdRepoListener = Mockito.mock(IdRepoListener.class);
         idrepo.addListener(null, newIdRepoListener);
     }
 

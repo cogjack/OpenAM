@@ -62,8 +62,8 @@ public class QueryByStringFilterConverterTest {
         verify(mockConverter, times(1)).visitAndFilter(any(Void.class), captor.capture());
         assertThat(captor.getValue().size()).isEqualTo(2);
 
-        verify(mockConverter, times(1)).visitEqualsFilter(any(Void.class), any(JsonPointer.class), anyObject());
-        verify(mockConverter, times(1)).visitContainsFilter(any(Void.class), any(JsonPointer.class), anyObject());
+        verify(mockConverter, times(1)).visitEqualsFilter(any(Void.class), any(JsonPointer.class), any());
+        verify(mockConverter, times(1)).visitContainsFilter(any(Void.class), any(JsonPointer.class), any());
     }
 
     @Test
@@ -82,8 +82,8 @@ public class QueryByStringFilterConverterTest {
         verify(mockConverter, times(1)).visitOrFilter(any(Void.class), captor.capture());
         assertThat(captor.getValue().size()).isEqualTo(2);
 
-        verify(mockConverter, times(1)).visitEqualsFilter(any(Void.class), any(JsonPointer.class), anyObject());
-        verify(mockConverter, times(1)).visitContainsFilter(any(Void.class), any(JsonPointer.class), anyObject());
+        verify(mockConverter, times(1)).visitEqualsFilter(any(Void.class), any(JsonPointer.class), any());
+        verify(mockConverter, times(1)).visitContainsFilter(any(Void.class), any(JsonPointer.class), any());
     }
 
     @Test
@@ -109,7 +109,7 @@ public class QueryByStringFilterConverterTest {
         assertThat(orCaptor.getAllValues().get(0).size()).isEqualTo(2);
         assertThat(orCaptor.getAllValues().get(1).size()).isEqualTo(2);
 
-        verify(mockConverter, times(2)).visitEqualsFilter(any(Void.class), any(JsonPointer.class), anyObject());
-        verify(mockConverter, times(2)).visitContainsFilter(any(Void.class), any(JsonPointer.class), anyObject());
+        verify(mockConverter, times(2)).visitEqualsFilter(any(Void.class), any(JsonPointer.class), any());
+        verify(mockConverter, times(2)).visitContainsFilter(any(Void.class), any(JsonPointer.class), any());
     }
 }

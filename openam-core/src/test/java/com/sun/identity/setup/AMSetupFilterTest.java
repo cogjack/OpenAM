@@ -101,7 +101,7 @@ public class AMSetupFilterTest {
         setupFilter.init(config);
 
         //Then
-        verifyZeroInteractions(context);
+        verifyNoInteractions(context);
     }
 
     @Test
@@ -148,7 +148,7 @@ public class AMSetupFilterTest {
 
         //Then
         verify(response).sendRedirect("SCHEME://SERVER_NAME:8080/CONTEXT_PATH");
-        verifyZeroInteractions(chain);
+        verifyNoInteractions(chain);
     }
 
     @Test
@@ -168,7 +168,7 @@ public class AMSetupFilterTest {
 
         //Then
         verify(response).sendRedirect("CONFIG_STORE_DOWN_REDIRECT_URI");
-        verifyZeroInteractions(chain);
+        verifyNoInteractions(chain);
     }
 
     @Test
@@ -191,7 +191,7 @@ public class AMSetupFilterTest {
         } catch (ServletException e) {
             //Then
             assertThat(e.getCause()).isInstanceOf(ConfigurationException.class);
-            verifyZeroInteractions(response, chain);
+            verifyNoInteractions(response, chain);
         }
     }
 
@@ -230,7 +230,7 @@ public class AMSetupFilterTest {
 
         //Then
         verify(response).sendRedirect("SCHEME://SERVER_NAME:8080/CONTEXT_PATH/config/options.htm");
-        verifyZeroInteractions(chain);
+        verifyNoInteractions(chain);
     }
 
     @Test
@@ -253,7 +253,7 @@ public class AMSetupFilterTest {
         } catch (ServletException e) {
             //Then
             assertThat(e.getCause()).isInstanceOf(ConfigurationException.class);
-            verifyZeroInteractions(response, chain);
+            verifyNoInteractions(response, chain);
         }
     }
 

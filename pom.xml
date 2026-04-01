@@ -85,7 +85,6 @@
     <guice.version>7.0.0</guice.version>
     <guice.multibindings.version>4.2.3</guice.multibindings.version>
     <restlet.version>2.4.4</restlet.version>
-    <powermock.version>2.0.9</powermock.version>
 <!--     <slf4j.version>1.7.25</slf4j.version> -->
     <click.version>2.3.0</click.version>
     <commons-beanutils.version>1.11.0</commons-beanutils.version>
@@ -104,7 +103,7 @@
     <jaxrpc-spi.version>1.1.3_01</jaxrpc-spi.version>
     <jsr311-api.version>1.1.1</jsr311-api.version>
     <jstl.version>2.0.0</jstl.version>
-    <mockito.version>2.23.4</mockito.version>
+    <mockito.version>5.11.0</mockito.version>
     <jersey-oauth.version>1.1.5.2</jersey-oauth.version>
     <relaxngDatatype.version>20020414</relaxngDatatype.version>
     <rhino.version>1.7.14.1</rhino.version>
@@ -411,8 +410,8 @@
       </dependency>
 	  <dependency>
 		  <groupId>org.mockito</groupId>
-		  <artifactId>mockito-all</artifactId>
-		  <version>1.10.19</version>
+		  <artifactId>mockito-core</artifactId>
+		  <version>${mockito.version}</version>
 		  <scope>test</scope>
 		</dependency>
       <!-- OpenAM project dependencies -->
@@ -1538,7 +1537,6 @@
         <version>3.2</version>
         <scope>test</scope>
       </dependency>
-      <!-- Powermock -->
       <dependency>
 	    <groupId>net.bytebuddy</groupId>
 	    <artifactId>byte-buddy</artifactId>
@@ -1546,39 +1544,9 @@
 	    <scope>test</scope>
 	  </dependency>
       <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-api-support</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-		  <groupId>org.powermock</groupId>
-		  <artifactId>powermock-api-mockito2</artifactId>
-		  <version>${powermock.version}</version>
-		  <scope>test</scope>
-	  </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-module-junit4</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-api-easymock</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
         <groupId>httpunit</groupId>
         <artifactId>httpunit</artifactId>
         <version>1.7</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.mockito</groupId>
-        <artifactId>mockito-core</artifactId>
-        <version>${mockito.version}</version>
         <scope>test</scope>
       </dependency>
       <dependency>
@@ -1592,36 +1560,6 @@
             <artifactId>servlet-api</artifactId>
           </exclusion>
         </exclusions>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-api-mockito</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-core</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-reflect</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-module-testng</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-module-testng-common</artifactId>
-        <version>${powermock.version}</version>
-        <scope>test</scope>
       </dependency>
       <dependency>
         <groupId>javassist</groupId>

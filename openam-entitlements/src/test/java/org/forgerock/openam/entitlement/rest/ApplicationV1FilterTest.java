@@ -20,9 +20,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.forgerock.json.test.assertj.AssertJJsonValueAssert.assertThat;
 import static org.forgerock.json.JsonValue.*;
 import static org.mockito.BDDMockito.any;
-import static org.mockito.BDDMockito.anyCollectionOf;
+import static org.mockito.BDDMockito.anyCollection;
 import static org.mockito.BDDMockito.*;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
@@ -468,7 +468,7 @@ public class ApplicationV1FilterTest {
         // Then
         verify(requestHandler).handleQuery(eq(context), eq(queryRequest), queryResultHandlerCaptor.capture());
         verify(applicationTransformer).transform(eq(mockQueryResponse), eq(context), eq(queryRequest), eq(queryResultHandler),
-                anyCollectionOf(ResourceResponse.class));
+                anyCollection());
     }
 
     /**

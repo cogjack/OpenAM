@@ -170,7 +170,7 @@ public class StatelessOperationsTest {
             statelessOperations.destroy(requester, mockSession);
         } finally {
             // Then
-            verifyZeroInteractions(mockSessionBlacklist);
+            verifyNoInteractions(mockSessionBlacklist);
         }
     }
 }

@@ -17,8 +17,8 @@
 
 package com.sun.identity.saml2.profile;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.when;
 
 import org.forgerock.openam.saml2.IDPRequestValidator;
@@ -98,7 +98,7 @@ public class IDPSSOFederateTest {
         // Act
         idpSsoFederateRequest.process(mockRequest, mockResponse, mockPrintWriter, null);
         // Assert
-        Mockito.verifyZeroInteractions(authenticator, authenticationLookup);
+        Mockito.verifyNoInteractions(authenticator, authenticationLookup);
     }
 
     @Test
@@ -117,7 +117,7 @@ public class IDPSSOFederateTest {
 
         // Assert
         Mockito.verify(authenticator).authenticate();
-        Mockito.verifyZeroInteractions(authenticationLookup);
+        Mockito.verifyNoInteractions(authenticationLookup);
     }
 
     @Test
@@ -136,6 +136,6 @@ public class IDPSSOFederateTest {
 
         // Assert
         Mockito.verify(authenticationLookup).retrieveAuthenticationFromCache();
-        Mockito.verifyZeroInteractions(authenticator);
+        Mockito.verifyNoInteractions(authenticator);
     }
 }

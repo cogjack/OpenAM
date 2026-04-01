@@ -5,65 +5,62 @@ import com.iplanet.services.naming.WebtopNaming;
 import com.sun.identity.shared.Constants;
 import com.sun.identity.shared.debug.Debug;
 import org.forgerock.openam.session.SessionServiceURLService;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PowerMockIgnore;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.testng.PowerMockTestCase;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.testng.annotations.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 
-@PrepareForTest({ SystemProperties.class, WebtopNaming.class })
-@PowerMockIgnore("jdk.internal.reflect.*")
-public class SessionServerConfigTest extends PowerMockTestCase {
+public class SessionServerConfigTest {
 
     @Test
     public void localServerIsPrimaryServerIfNoSiteSetup() throws Exception {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get(Constants.AM_SERVER_PROTOCOL)).willReturn("http");
-        given(SystemProperties.get(Constants.AM_SERVER_HOST)).willReturn("openam.example.com");
-        given(SystemProperties.get(Constants.AM_SERVER_PORT)).willReturn("8080");
-        given(SystemProperties.get(Constants.AM_SERVICES_DEPLOYMENT_DESCRIPTOR)).willReturn("/openam");
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class);
+             MockedStatic<WebtopNaming> wnMock = Mockito.mockStatic(WebtopNaming.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVER_PROTOCOL)).thenReturn("http");
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVER_HOST)).thenReturn("openam.example.com");
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVER_PORT)).thenReturn("8080");
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVICES_DEPLOYMENT_DESCRIPTOR)).thenReturn("/openam");
 
-        String primary = "01";
-        PowerMockito.mockStatic(WebtopNaming.class);
-        given(WebtopNaming.getServerID("http", "openam.example.com", "8080", "/openam")).willReturn(primary);
-        given(WebtopNaming.getAMServerID()).willReturn("01");
-        given(WebtopNaming.getLocalServer()).willReturn("http://openam.example.com:8080/openam");
+            String primary = "01";
+            wnMock.when(() -> WebtopNaming.getServerID("http", "openam.example.com", "8080", "/openam")).thenReturn(primary);
+            wnMock.when(WebtopNaming::getAMServerID).thenReturn("01");
+            wnMock.when(WebtopNaming::getLocalServer).thenReturn("http://openam.example.com:8080/openam");
 
-        // When
-        SessionServerConfig config = new SessionServerConfig(mock(Debug.class), mock(SessionServiceURLService.class));
+            // When
+            SessionServerConfig config = new SessionServerConfig(mock(Debug.class), mock(SessionServiceURLService.class));
 
-        // Then
-        assertThat(config.getPrimaryServerID()).isEqualTo(primary);
+            // Then
+            assertThat(config.getPrimaryServerID()).isEqualTo(primary);
+        }
     }
 
     @Test
     public void localServerAndPrimaryServerDifferIfSiteSetup() throws Exception {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get(Constants.AM_SERVER_PROTOCOL)).willReturn("http");
-        given(SystemProperties.get(Constants.AM_SERVER_HOST)).willReturn("openam.example.com");
-        given(SystemProperties.get(Constants.AM_SERVER_PORT)).willReturn("8080");
-        given(SystemProperties.get(Constants.AM_SERVICES_DEPLOYMENT_DESCRIPTOR)).willReturn("/openam");
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class);
+             MockedStatic<WebtopNaming> wnMock = Mockito.mockStatic(WebtopNaming.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVER_PROTOCOL)).thenReturn("http");
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVER_HOST)).thenReturn("openam.example.com");
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVER_PORT)).thenReturn("8080");
+            spMock.when(() -> SystemProperties.get(Constants.AM_SERVICES_DEPLOYMENT_DESCRIPTOR)).thenReturn("/openam");
 
-        String primary = "01";
-        PowerMockito.mockStatic(WebtopNaming.class);
-        given(WebtopNaming.getServerID("http", "openam.example.com", "8080", "/openam")).willReturn(primary);
-        given(WebtopNaming.isSiteEnabled(anyString())).willReturn(true); // enable site
-        given(WebtopNaming.getSiteID(anyString())).willReturn("02");
-        given(WebtopNaming.getAMServerID()).willReturn("01");
-        given(WebtopNaming.getLocalServer()).willReturn("http://openam.example.com:8080/openam");
+            String primary = "01";
+            wnMock.when(() -> WebtopNaming.getServerID("http", "openam.example.com", "8080", "/openam")).thenReturn(primary);
+            wnMock.when(() -> WebtopNaming.isSiteEnabled(anyString())).thenReturn(true); // enable site
+            wnMock.when(() -> WebtopNaming.getSiteID(anyString())).thenReturn("02");
+            wnMock.when(WebtopNaming::getAMServerID).thenReturn("01");
+            wnMock.when(WebtopNaming::getLocalServer).thenReturn("http://openam.example.com:8080/openam");
 
-        // When
-        SessionServerConfig config = new SessionServerConfig(mock(Debug.class), mock(SessionServiceURLService.class));
+            // When
+            SessionServerConfig config = new SessionServerConfig(mock(Debug.class), mock(SessionServiceURLService.class));
 
-        // Then
-        assertThat(config.getPrimaryServerID()).isNotEqualTo(primary);
+            // Then
+            assertThat(config.getPrimaryServerID()).isNotEqualTo(primary);
+        }
     }
 
 }

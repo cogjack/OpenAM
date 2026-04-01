@@ -21,7 +21,7 @@ import static org.mockito.BDDMockito.any;
 import static org.mockito.BDDMockito.anyLong;
 import static org.mockito.BDDMockito.*;
 import static org.mockito.BDDMockito.isNull;
-import static org.mockito.Mockito.anySetOf;
+import static org.mockito.Mockito.anySet;
 import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.mock;
@@ -39,7 +39,7 @@ import org.forgerock.oauth2.core.exceptions.InvalidGrantException;
 import org.forgerock.oauth2.core.exceptions.InvalidRequestException;
 import org.forgerock.openam.oauth2.OAuth2UrisFactory;
 import org.forgerock.openam.oauth2.validation.ConfirmationKeyValidator;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -71,7 +71,7 @@ public class AccessTokenServiceTest {
                 providerSettingsFactory, urisFactory, mock(ConfirmationKeyValidator.class));
 
         providerSettings = mock(RealmOAuth2ProviderSettings.class);
-        given(providerSettingsFactory.get(Matchers.<OAuth2Request>anyObject())).willReturn(providerSettings);
+        given(providerSettingsFactory.get(ArgumentMatchers.<OAuth2Request>any())).willReturn(providerSettings);
 
         uris = mock(OAuth2Uris.class);
         given(urisFactory.get(any(OAuth2Request.class))).willReturn(uris);
@@ -217,10 +217,10 @@ public class AccessTokenServiceTest {
         given(refreshToken.getClientId()).willReturn("CLIENT_ID");
         given(clientRegistration.getClientId()).willReturn("CLIENT_ID");
         given(refreshToken.getExpiryTime()).willReturn(currentTimeMillis() + 100);
-        given(providerSettings.validateRefreshTokenScope(eq(clientRegistration), anySetOf(String.class),
-                anySetOf(String.class), eq(request))).willReturn(validatedScope);
+        given(providerSettings.validateRefreshTokenScope(eq(clientRegistration), anySet(),
+                anySet(), eq(request))).willReturn(validatedScope);
         given(tokenStore.createAccessToken(anyString(), anyString(), anyString(), anyString(), anyString(),
-                anyString(), anySetOf(String.class), eq(refreshToken), anyString(), anyString(), eq(request), 
+                anyString(), anySet(), eq(refreshToken), anyString(), anyString(), eq(request), 
                 anyLong())).willReturn(accessToken);
 
         //When
@@ -249,10 +249,10 @@ public class AccessTokenServiceTest {
         given(refreshToken.getClientId()).willReturn("CLIENT_ID");
         given(clientRegistration.getClientId()).willReturn("CLIENT_ID");
         given(refreshToken.getExpiryTime()).willReturn(currentTimeMillis() + 100);
-        given(providerSettings.validateRefreshTokenScope(eq(clientRegistration), anySetOf(String.class),
-                anySetOf(String.class), eq(request))).willReturn(validatedScope);
+        given(providerSettings.validateRefreshTokenScope(eq(clientRegistration), anySet(),
+                anySet(), eq(request))).willReturn(validatedScope);
         given(tokenStore.createAccessToken(anyString(), anyString(), anyString(), anyString(), anyString(),
-                anyString(), anySetOf(String.class), eq(refreshToken), anyString(), anyString(), eq(request),
+                anyString(), anySet(), eq(refreshToken), anyString(), anyString(), eq(request),
                 anyLong()))
                 .willReturn(accessToken);
 
@@ -287,16 +287,16 @@ public class AccessTokenServiceTest {
         given(refreshToken.getClientId()).willReturn("CLIENT_ID");
         given(clientRegistration.getClientId()).willReturn("CLIENT_ID");
         given(refreshToken.getExpiryTime()).willReturn(currentTimeMillis() + 100);
-        given(providerSettings.validateRefreshTokenScope(eq(clientRegistration), anySetOf(String.class),
-                anySetOf(String.class), eq(request))).willReturn(validatedScope);
+        given(providerSettings.validateRefreshTokenScope(eq(clientRegistration), anySet(),
+                anySet(), eq(request))).willReturn(validatedScope);
 
         given(providerSettings.issueRefreshTokensOnRefreshingToken()).willReturn(true);
-        given(tokenStore.createRefreshToken(anyString(), anyString(), anyString(), anyString(), anySetOf(String.class),
+        given(tokenStore.createRefreshToken(anyString(), anyString(), anyString(), anyString(), anySet(),
                 eq(request), isNull(String.class), anyString(), anyLong())).willReturn(newRefreshToken);
         given(newRefreshToken.toString()).willReturn(newRefreshTokenId);
 
         given(tokenStore.createAccessToken(anyString(), anyString(), anyString(), anyString(), anyString(),
-                anyString(), anySetOf(String.class), eq(newRefreshToken), anyString(), anyString(), eq(request),
+                anyString(), anySet(), eq(newRefreshToken), anyString(), anyString(), eq(request),
                 anyLong())).willReturn(accessToken);
 
         //When

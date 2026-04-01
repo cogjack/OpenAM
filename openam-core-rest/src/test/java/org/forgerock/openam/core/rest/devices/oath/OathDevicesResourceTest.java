@@ -23,9 +23,9 @@ import static org.forgerock.json.resource.test.assertj.AssertJQueryResponseAsser
 import static org.forgerock.json.resource.test.assertj.AssertJResourceResponseAssert.assertThat;
 import static org.forgerock.openam.utils.Time.newDate;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 import java.util.ArrayList;
@@ -94,7 +94,7 @@ public class OathDevicesResourceTest {
         MockitoAnnotations.initMocks(this);
         resource = new OathDevicesResourceTestClass(dao, contextHelper, debug, oathServiceFactory);
 
-        given(contextHelper.getUserId((Context) anyObject())).willReturn(USER_ID);
+        given(contextHelper.getUserId((Context) any())).willReturn(USER_ID);
         given(oathServiceFactory.create(anyString())).willReturn(oathService);
 
         realmTestHelper = new RealmTestHelper();
