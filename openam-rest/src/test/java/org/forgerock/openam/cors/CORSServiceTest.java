@@ -22,13 +22,13 @@ import java.util.ArrayList;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import static org.mockito.BDDMockito.given;
-import static org.mockito.Matchers.anyInt;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import org.testng.annotations.BeforeMethod;
@@ -122,7 +122,7 @@ public class CORSServiceTest {
         testService.handleRequest(mockRequest, mockResponse);
 
         //then
-        verifyZeroInteractions(mockResponse);
+        verifyNoInteractions(mockResponse);
     }
 
     @Test
@@ -238,7 +238,7 @@ public class CORSServiceTest {
         testService.handleRequest(mockRequest, mockResponse);
 
         //then
-        verifyZeroInteractions(mockResponse);
+        verifyNoInteractions(mockResponse);
     }
 
     @Test
@@ -250,7 +250,7 @@ public class CORSServiceTest {
         testService.handleRequest(mockRequest, mockResponse);
 
         //then
-        verifyZeroInteractions(mockResponse);
+        verifyNoInteractions(mockResponse);
     }
 
     @Test
@@ -262,7 +262,7 @@ public class CORSServiceTest {
         testService.handleRequest(mockRequest, mockResponse);
 
         //then
-        verifyZeroInteractions(mockResponse);
+        verifyNoInteractions(mockResponse);
     }
 
     @Test

@@ -24,7 +24,7 @@ import static org.mockito.Mockito.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.testng.AssertJUnit.*;
 
 import java.util.HashMap;
@@ -38,7 +38,7 @@ import javax.security.auth.message.module.ServerAuthModule;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -107,7 +107,7 @@ public class JaspiAuthLoginModulePAPTest {
 
         //Then
         verify(jaspiAuthWrapper).initialize(any(CallbackHandler.class), eq(config));
-        verify(jaspiAuthWrapper, never()).secureResponse(Matchers.<MessageInfo>anyObject());
+        verify(jaspiAuthWrapper, never()).secureResponse(ArgumentMatchers.<MessageInfo>any());
         assertTrue(exceptionCaught);
         assertEquals(exception.getErrorCode(), "authFailed");
     }
@@ -121,7 +121,7 @@ public class JaspiAuthLoginModulePAPTest {
         HttpServletResponse response = mock(HttpServletResponse.class);
         SSOToken ssoToken = mock(SSOToken.class);
 
-        given(jaspiAuthWrapper.secureResponse(Matchers.<MessageInfo>anyObject()))
+        given(jaspiAuthWrapper.secureResponse(ArgumentMatchers.<MessageInfo>any()))
                 .willReturn(AuthStatus.SEND_SUCCESS);
 
         //When
@@ -130,7 +130,7 @@ public class JaspiAuthLoginModulePAPTest {
         //Then
         verify(jaspiAuthWrapper).initialize(any(CallbackHandler.class), eq(config));
         assertTrue(onLoginSuccessMethodCalled);
-        verify(jaspiAuthWrapper).secureResponse(Matchers.<MessageInfo>anyObject());
+        verify(jaspiAuthWrapper).secureResponse(ArgumentMatchers.<MessageInfo>any());
     }
 
     @Test
@@ -143,7 +143,7 @@ public class JaspiAuthLoginModulePAPTest {
         HttpServletResponse response = mock(HttpServletResponse.class);
         SSOToken ssoToken = mock(SSOToken.class);
 
-        given(jaspiAuthWrapper.secureResponse(Matchers.<MessageInfo>anyObject()))
+        given(jaspiAuthWrapper.secureResponse(ArgumentMatchers.<MessageInfo>any()))
                 .willReturn(AuthStatus.SEND_FAILURE);
 
         //When
@@ -159,7 +159,7 @@ public class JaspiAuthLoginModulePAPTest {
         //Then
         verify(jaspiAuthWrapper).initialize(any(CallbackHandler.class), eq(config));
         assertTrue(onLoginSuccessMethodCalled);
-        verify(jaspiAuthWrapper).secureResponse(Matchers.<MessageInfo>anyObject());
+        verify(jaspiAuthWrapper).secureResponse(ArgumentMatchers.<MessageInfo>any());
         assertTrue(exceptionCaught);
         assertEquals(exception.getErrorCode(), "authFailed");
     }
@@ -174,7 +174,7 @@ public class JaspiAuthLoginModulePAPTest {
         HttpServletResponse response = mock(HttpServletResponse.class);
         SSOToken ssoToken = mock(SSOToken.class);
 
-        given(jaspiAuthWrapper.secureResponse(Matchers.<MessageInfo>anyObject()))
+        given(jaspiAuthWrapper.secureResponse(ArgumentMatchers.<MessageInfo>any()))
                 .willReturn(AuthStatus.SEND_CONTINUE);
 
         //When
@@ -190,7 +190,7 @@ public class JaspiAuthLoginModulePAPTest {
         //Then
         verify(jaspiAuthWrapper).initialize(any(CallbackHandler.class), eq(config));
         assertTrue(onLoginSuccessMethodCalled);
-        verify(jaspiAuthWrapper).secureResponse(Matchers.<MessageInfo>anyObject());
+        verify(jaspiAuthWrapper).secureResponse(ArgumentMatchers.<MessageInfo>any());
         assertTrue(exceptionCaught);
         assertEquals(exception.getErrorCode(), "authFailed");
     }
@@ -204,7 +204,7 @@ public class JaspiAuthLoginModulePAPTest {
         HttpServletResponse response = mock(HttpServletResponse.class);
         SSOToken ssoToken = mock(SSOToken.class);
 
-        given(jaspiAuthWrapper.secureResponse(Matchers.<MessageInfo>anyObject()))
+        given(jaspiAuthWrapper.secureResponse(ArgumentMatchers.<MessageInfo>any()))
                 .willReturn(AuthStatus.SUCCESS);
 
         //When
@@ -220,7 +220,7 @@ public class JaspiAuthLoginModulePAPTest {
         //Then
         verify(jaspiAuthWrapper).initialize(any(CallbackHandler.class), eq(config));
         assertTrue(onLoginSuccessMethodCalled);
-        verify(jaspiAuthWrapper).secureResponse(Matchers.<MessageInfo>anyObject());
+        verify(jaspiAuthWrapper).secureResponse(ArgumentMatchers.<MessageInfo>any());
         assertTrue(exceptionCaught);
         assertEquals(exception.getErrorCode(), "authFailed");
     }
@@ -237,7 +237,7 @@ public class JaspiAuthLoginModulePAPTest {
         jaspiPostAuthPlugin.onLoginFailure(requestParamsMap, request, response);
 
         //Then
-        verifyZeroInteractions(jaspiAuthWrapper);
+        verifyNoInteractions(jaspiAuthWrapper);
     }
 
     @Test
@@ -252,6 +252,6 @@ public class JaspiAuthLoginModulePAPTest {
         jaspiPostAuthPlugin.onLogout(request, response, ssoToken);
 
         //Then
-        verifyZeroInteractions(jaspiAuthWrapper);
+        verifyNoInteractions(jaspiAuthWrapper);
     }
 }

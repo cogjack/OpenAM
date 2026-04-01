@@ -85,7 +85,7 @@ public class CTSMonitoringStoreImplTest {
         ctsOperationsMonitoringStore.addTokenOperation(token, operation, successful);
 
         //Then
-        verify(tokenOperationsStore, never()).addTokenOperation(ArgumentMatchers.<TokenType>any(), eq(operation), eq(successful));
+        verify(tokenOperationsStore, never()).addTokenOperation(ArgumentArgumentMatchers.<TokenType>any(), eq(operation), eq(successful));
     }
 
     @Test

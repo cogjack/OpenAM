@@ -22,7 +22,7 @@ import static org.forgerock.json.resource.test.assertj.AssertJActionResponseAsse
 import static org.forgerock.openam.core.rest.session.SessionResource.*;
 import static org.mockito.BDDMockito.*;
 import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.anySetOf;
+import static org.mockito.Mockito.anySet;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.eq;
@@ -575,7 +575,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.retrieveValidTokenWithoutResettingIdleTime("SSO_TOKEN_ID")).willReturn(ssoToken);
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(GET_PROPERTY_ACTION_ID);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(true);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(true);
         given(ssoToken.getProperty(eq("one"))).willReturn("testOne");
 
         //when
@@ -599,8 +599,8 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(SET_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(jsonContent);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(true);
-        given(propertyWhitelist.isPropertyMapSettable(any(SSOToken.class), anyMapOf(String.class, String.class))).willReturn(true);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(true);
+        given(propertyWhitelist.isPropertyMapSettable(any(SSOToken.class), anyMap())).willReturn(true);
 
         //when
         Promise<ActionResponse, ResourceException> promise = sessionResource.actionInstance(realmContext, resourceId, request);
@@ -624,7 +624,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(SET_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(jsonContent);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(false);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(false);
 
         //when
         Promise<ActionResponse, ResourceException> promise = sessionResource.actionInstance(realmContext, resourceId, request);
@@ -646,7 +646,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(SET_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(jsonContent);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(false);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(false);
 
         //when
         Promise<ActionResponse, ResourceException> promise = sessionResource.actionInstance(realmContext, resourceId, request);
@@ -667,8 +667,8 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(DELETE_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(content);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(true);
-        given(propertyWhitelist.isPropertySetSettable(any(SSOToken.class), anySetOf(String.class))).willReturn(true);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(true);
+        given(propertyWhitelist.isPropertySetSettable(any(SSOToken.class), anySet())).willReturn(true);
 
         //when
         Promise<ActionResponse, ResourceException> promise = sessionResource.actionInstance(realmContext, resourceId, request);
@@ -693,7 +693,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(SET_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(jsonContent);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class)))
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet()))
                 .willThrow(new SSOException("Error"));
 
         //when
@@ -717,7 +717,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(SET_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(jsonContent);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class)))
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet()))
                 .willThrow(new DelegationException("Error"));
 
         //when
@@ -740,7 +740,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.retrieveValidTokenWithoutResettingIdleTime(resourceId)).willReturn(ssoToken);
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(GET_PROPERTY_ACTION_ID);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class)))
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet()))
                 .willThrow(new DelegationException("Error"));
 
         //when
@@ -763,7 +763,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(DELETE_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(content);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class)))
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet()))
                 .willThrow(new SSOException("Error"));
 
         //when
@@ -787,7 +787,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(DELETE_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(content);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class)))
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet()))
                 .willThrow(new DelegationException("Error"));
 
         //when
@@ -809,7 +809,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(DELETE_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(content);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(false);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(false);
         given(mockContext.getCallerSSOToken()).willReturn(ssoToken);
         given(propertyWhitelist.userHasReadAdminPrivs(eq(ssoToken), any(String.class))).willReturn(false);
 
@@ -834,7 +834,7 @@ public class SessionResourceTest {
         given(ssoTokenManager.isValidToken(ssoToken, false)).willReturn(true);
         given(request.getAction()).willReturn(DELETE_PROPERTY_ACTION_ID);
         given(request.getContent()).willReturn(content);
-        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySetOf(String.class))).willReturn(false);
+        given(propertyWhitelist.isPropertyListed(any(SSOToken.class), any(String.class), anySet())).willReturn(false);
 
         //when
         Promise<ActionResponse, ResourceException> promise = sessionResource.actionInstance(realmContext, resourceId, request);
