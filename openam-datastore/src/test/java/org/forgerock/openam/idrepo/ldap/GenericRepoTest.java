@@ -34,7 +34,7 @@ import org.forgerock.openam.utils.MapHelper;
 import org.forgerock.opendj.ldap.Filter;
 import org.forgerock.opendj.ldap.ResultCode;
 import org.mockito.ArgumentCaptor;
-import org.powermock.api.mockito.PowerMockito;
+import org.mockito.Mockito;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
@@ -702,7 +702,7 @@ public class GenericRepoTest extends IdRepoTestBase {
 
     @ Test (expectedExceptions = IllegalStateException.class)
     public void shouldThrowExceptionIfListenerAlreadyExists() {
-        IdRepoListener newIdRepoListener = PowerMockito.mock(IdRepoListener.class);
+        IdRepoListener newIdRepoListener = Mockito.mock(IdRepoListener.class);
         idrepo.addListener(null, newIdRepoListener);
     }
 

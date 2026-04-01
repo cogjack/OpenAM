@@ -18,9 +18,9 @@ package org.forgerock.openam.sm.datalayer.impl.ldap;
 import static org.assertj.core.api.Assertions.*;
 import static org.forgerock.openam.utils.CollectionUtils.*;
 import static org.mockito.BDDMockito.*;
-import static org.mockito.Matchers.anyBoolean;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
@@ -30,10 +30,8 @@ import java.util.Set;
 import org.forgerock.openam.cts.api.CoreTokenConstants;
 import org.forgerock.openam.cts.impl.CTSDataLayerConfiguration;
 import org.forgerock.openam.ldap.LDAPURL;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PowerMockIgnore;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.testng.PowerMockTestCase;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -41,9 +39,7 @@ import com.iplanet.am.util.SystemProperties;
 import com.iplanet.services.naming.WebtopNaming;
 import com.sun.identity.shared.debug.Debug;
 
-@PrepareForTest({ SystemProperties.class, WebtopNaming.class })
-@PowerMockIgnore("jdk.internal.reflect.*")
-public class ExternalLdapConfigTest extends PowerMockTestCase {
+public class ExternalLdapConfigTest {
 
     private Debug debug;
     private LdapDataLayerConfiguration dataLayerConfiguration;
@@ -56,67 +52,66 @@ public class ExternalLdapConfigTest extends PowerMockTestCase {
 
     @Test
     public void shouldUseSystemPropertiesWrapperForNotifyChanges() throws Exception {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        ExternalLdapConfig config = new ExternalLdapConfig(debug);
-        // When
-        config.update(dataLayerConfiguration);
-        // Then
-        PowerMockito.verifyStatic(times(3));
-        SystemProperties.get(anyString());
-
-        PowerMockito.verifyStatic(times(2));
-        SystemProperties.getAsBoolean(anyString(), anyBoolean());
-
-        PowerMockito.verifyStatic();
-        SystemProperties.getAsInt(anyString(), eq(-1));
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            // Given
+            ExternalLdapConfig config = new ExternalLdapConfig(debug);
+            // When
+            config.update(dataLayerConfiguration);
+            // Then
+            spMock.verify(() -> SystemProperties.get(anyString()), times(3));
+            spMock.verify(() -> SystemProperties.getAsBoolean(anyString(), anyBoolean()), times(2));
+            spMock.verify(() -> SystemProperties.getAsInt(anyString(), eq(-1)));
+        }
     }
 
     @Test
     public void shouldIndicateHasChanged() {
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get(eq(CoreTokenConstants.CTS_STORE_HOSTNAME))).willReturn("badger");
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            spMock.when(() -> SystemProperties.get(eq(CoreTokenConstants.CTS_STORE_HOSTNAME))).thenReturn("badger");
 
-        ExternalLdapConfig config = new ExternalLdapConfig(debug);
-        // When
-        config.update(dataLayerConfiguration);
-        // Then
-        assertThat(config.hasChanged()).isTrue();
+            ExternalLdapConfig config = new ExternalLdapConfig(debug);
+            // When
+            config.update(dataLayerConfiguration);
+            // Then
+            assertThat(config.hasChanged()).isTrue();
+        }
     }
 
     @Test
     public void shouldBeNullForNullPassword() {
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get(eq(CoreTokenConstants.CTS_STORE_PASSWORD))).willReturn(null);
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class)) {
+            spMock.when(() -> SystemProperties.get(eq(CoreTokenConstants.CTS_STORE_PASSWORD))).thenReturn(null);
 
-        ExternalLdapConfig config = new ExternalLdapConfig(debug);
-        config.update(dataLayerConfiguration);
+            ExternalLdapConfig config = new ExternalLdapConfig(debug);
+            config.update(dataLayerConfiguration);
 
-        // When
-        char[] result = config.getBindPassword();
-        // Then
-        assertThat(result).isNull();
+            // When
+            char[] result = config.getBindPassword();
+            // Then
+            assertThat(result).isNull();
+        }
     }
 
     @Test
     public void shouldPrioritizeServerList() throws Exception {
-        // Given
-        PowerMockito.mockStatic(SystemProperties.class);
-        given(SystemProperties.get(eq(CoreTokenConstants.CTS_STORE_HOSTNAME)))
-                .willReturn("test1.com:389|03,test2.com|02,test3.com|01");
-        given(SystemProperties.getAsBoolean(CoreTokenConstants.CTS_STORE_SSL_ENABLED, false)).willReturn(true);
-        PowerMockito.mockStatic(WebtopNaming.class);
-        given(WebtopNaming.getAMServerID()).willReturn("01");
-        given(WebtopNaming.getSiteID("01")).willReturn("02");
+        try (MockedStatic<SystemProperties> spMock = Mockito.mockStatic(SystemProperties.class);
+             MockedStatic<WebtopNaming> wnMock = Mockito.mockStatic(WebtopNaming.class)) {
+            // Given
+            spMock.when(() -> SystemProperties.get(eq(CoreTokenConstants.CTS_STORE_HOSTNAME)))
+                    .thenReturn("test1.com:389|03,test2.com|02,test3.com|01");
+            spMock.when(() -> SystemProperties.getAsBoolean(CoreTokenConstants.CTS_STORE_SSL_ENABLED, false)).thenReturn(true);
+            wnMock.when(WebtopNaming::getAMServerID).thenReturn("01");
+            wnMock.when(() -> WebtopNaming.getSiteID("01")).thenReturn("02");
 
-        ExternalLdapConfig config = new ExternalLdapConfig(debug);
-        config.update(dataLayerConfiguration);
+            ExternalLdapConfig config = new ExternalLdapConfig(debug);
+            config.update(dataLayerConfiguration);
 
-        //When
-        Set<LDAPURL> urls = config.getLDAPURLs();
+            //When
+            Set<LDAPURL> urls = config.getLDAPURLs();
 
-        //Then
-        assertThat(urls).isEqualTo(asOrderedSet(valueOf("test3.com"), valueOf("test1.com"), valueOf("test2.com")));
+            //Then
+            assertThat(urls).isEqualTo(asOrderedSet(valueOf("test3.com"), valueOf("test1.com"), valueOf("test2.com")));
+        }
     }
 
     private LDAPURL valueOf(String host) {

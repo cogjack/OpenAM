@@ -31,6 +31,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
+
+import org.mockito.ArgumentMatchers;
 
 import org.apache.commons.lang3.RandomStringUtils;
 import org.forgerock.openam.cts.api.filter.TokenFilter;
@@ -547,7 +550,7 @@ public class LdapAdapterTest {
         // Given
         final QueryBuilder<Connection, Filter> mockBuilder = mock(QueryBuilder.class);
         given(mockBuilder.withFilter(any(Filter.class))).willReturn(mockBuilder);
-        given(mockBuilder.returnTheseAttributes(anySetOf(CoreTokenField.class))).willReturn(mockBuilder);
+        given(mockBuilder.returnTheseAttributes(ArgumentMatchers.<Set<CoreTokenField>>any())).willReturn(mockBuilder);
         given(mockBuilder.limitResultsTo(anyInt())).willReturn(mockBuilder);
         given(mockBuilder.within(any(Duration.class))).willReturn(mockBuilder);
         given(mockBuilder.execute(any(Connection.class)))
@@ -573,7 +576,7 @@ public class LdapAdapterTest {
         // Given
         final QueryBuilder<Connection, Filter> mockBuilder = mock(QueryBuilder.class);
         given(mockBuilder.withFilter(any(Filter.class))).willReturn(mockBuilder);
-        given(mockBuilder.returnTheseAttributes(anySetOf(CoreTokenField.class))).willReturn(mockBuilder);
+        given(mockBuilder.returnTheseAttributes(ArgumentMatchers.<Set<CoreTokenField>>any())).willReturn(mockBuilder);
         given(mockBuilder.limitResultsTo(anyInt())).willReturn(mockBuilder);
         given(mockBuilder.within(any(Duration.class))).willReturn(mockBuilder);
 
