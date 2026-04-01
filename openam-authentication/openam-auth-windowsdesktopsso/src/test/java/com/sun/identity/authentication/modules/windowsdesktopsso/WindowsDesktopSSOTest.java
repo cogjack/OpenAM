@@ -21,10 +21,9 @@ import com.sun.identity.authentication.service.AuthD;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.forgerock.guice.core.InjectorHolder;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PowerMockIgnore;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.testng.PowerMockTestCase;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -38,19 +37,28 @@ import java.util.List;
 
 import static org.testng.Assert.*;
 
-@PrepareForTest({ SystemProperties.class, AuthD.class, InjectorHolder.class})
-@PowerMockIgnore({"jdk.internal.reflect.*", "jakarta.servlet.*"})
-public class WindowsDesktopSSOTest extends PowerMockTestCase {
+public class WindowsDesktopSSOTest {
 
+    private MockedStatic<SystemProperties> mockedSystemProperties;
+    private MockedStatic<InjectorHolder> mockedInjectorHolder;
+    private MockedStatic<AuthD> mockedAuthD;
     WindowsDesktopSSO windowsDesktopSSO = null;
+
     @BeforeClass
     public void setup() throws Exception {
-        PowerMockito.mockStatic(SystemProperties.class);
-        PowerMockito.mockStatic(InjectorHolder.class);
-        PowerMockito.mockStatic(AuthD.class);
+        mockedSystemProperties = Mockito.mockStatic(SystemProperties.class);
+        mockedInjectorHolder = Mockito.mockStatic(InjectorHolder.class);
+        mockedAuthD = Mockito.mockStatic(AuthD.class);
         windowsDesktopSSO = new WindowsDesktopSSO();
         FieldUtils.writeField(windowsDesktopSSO, "kdcRealm", "sso.openam.org", true);
         FieldUtils.writeField(windowsDesktopSSO, "kdcServer", "sso1.openam.org:sso2.openam.org", true);
+    }
+
+    @AfterClass
+    public void tearDownClass() {
+        if (mockedSystemProperties != null) mockedSystemProperties.close();
+        if (mockedInjectorHolder != null) mockedInjectorHolder.close();
+        if (mockedAuthD != null) mockedAuthD.close();
     }
 
     @AfterMethod

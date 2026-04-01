@@ -64,7 +64,7 @@ public class DeleteOnQueryResultHandlerTest {
         Collection<PartialToken> hits = getHits(5);
         handler.processResults(hits);
 
-        willThrow(new CoreTokenException("")).willNothing().given(mockTaskDispatcher)
+        willThrow(new CoreTokenException("")).willDoNothing().given(mockTaskDispatcher)
                 .delete(anyString(), any(ResultHandler.class));
         for (PartialToken hit : hits) {
             verify(mockTaskDispatcher).delete(eq(hit.<String>getValue(CoreTokenField.TOKEN_ID)),

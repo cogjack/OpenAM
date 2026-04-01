@@ -19,11 +19,8 @@ package org.forgerock.openam.authentication.modules.oauth2;
 import org.openidentityplatform.bouncycastle.openssl.jcajce.JcaPEMWriter;
 import org.forgerock.openam.authentication.modules.oauth2.service.ESIAServiceUrlProvider;
 import org.forgerock.openam.authentication.modules.oauth2.service.esia.Signer;
-import org.mockito.Matchers;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PowerMockIgnore;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.testng.PowerMockTestCase;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -42,21 +39,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@PrepareForTest(HttpRequestContent.class)
-@PowerMockIgnore("jdk.internal.reflect.*")
-public class ESIATest extends PowerMockTestCase {
+public class ESIATest {
 
 	@Test
 	public void syncOffsetTest() throws Exception {
 		HttpRequestContent httpRequestContent =  mock(HttpRequestContent.class);
 		Map<String, List<String>> headers = Collections.singletonMap("Date", Collections.singletonList("Mon, 11 Mar 2019 07:07:25 GMT"));
-		when(httpRequestContent.getHeadersUsingHEAD(Matchers.anyString())).thenReturn(headers);
-		PowerMockito.mockStatic(HttpRequestContent.class);
-		PowerMockito.when(HttpRequestContent.getInstance()).thenReturn(httpRequestContent);
-		ESIAServiceUrlProvider.getSyncOffset();
+		when(httpRequestContent.getHeadersUsingHEAD(anyString())).thenReturn(headers);
+		try (MockedStatic<HttpRequestContent> hrcMock = Mockito.mockStatic(HttpRequestContent.class)) {
+			hrcMock.when(HttpRequestContent::getInstance).thenReturn(httpRequestContent);
+			ESIAServiceUrlProvider.getSyncOffset();
+		}
 	}
 
 	final static String algorithm = "ECGOST3410-2012";

@@ -45,9 +45,8 @@ import org.forgerock.opendj.ldap.RequestHandler;
 import org.forgerock.opendj.ldap.schema.Schema;
 import org.forgerock.opendj.ldif.LDIFEntryReader;
 import org.forgerock.util.promise.Promise;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.testng.PowerMockTestCase;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
@@ -62,8 +61,7 @@ import com.sun.identity.idm.IdRepoException;
 import com.sun.identity.idm.IdRepoListener;
 import com.sun.identity.sm.ldap.ConfigAuditorFactory;
 
-@PrepareForTest(value = {IdRepoListener.class, WebtopNaming.class})
-public abstract class IdRepoTestBase extends PowerMockTestCase {
+public abstract class IdRepoTestBase {
 
     protected static final String TEST1_GROUP = "test1";
     protected static final String TEST1_GROUP_DN = "cn=test1,ou=groups,dc=openam,dc=openidentityplatform,dc=org";
@@ -74,6 +72,7 @@ public abstract class IdRepoTestBase extends PowerMockTestCase {
     protected static final String DEMO_DN = "uid=demo,ou=people,dc=openam,dc=openidentityplatform,dc=org";
     protected RequestHandler<RequestContext> memoryBackend;
     protected IdRepoListener idRepoListener;
+    private MockedStatic<WebtopNaming> mockedWebtopNaming;
     protected DJLDAPv3Repo idrepo = new DJLDAPv3Repo() {
         @Override
         protected org.forgerock.openam.sm.datalayer.api.ConnectionFactory<Connection>
@@ -111,10 +110,10 @@ public abstract class IdRepoTestBase extends PowerMockTestCase {
                 return Collections.<Class<? extends Module>>singleton(TestGuiceModule.class);
             }
         });
-        PowerMockito.mockStatic(WebtopNaming.class);
-        idRepoListener = PowerMockito.mock(IdRepoListener.class);
-        when(WebtopNaming.getAMServerID()).thenReturn("01");
-        when(WebtopNaming.getSiteID(eq("01"))).thenReturn("02");
+        mockedWebtopNaming = Mockito.mockStatic(WebtopNaming.class);
+        idRepoListener = mock(IdRepoListener.class);
+        mockedWebtopNaming.when(WebtopNaming::getAMServerID).thenReturn("01");
+        mockedWebtopNaming.when(() -> WebtopNaming.getSiteID(eq("01"))).thenReturn("02");
         memoryBackend = decorateBackend(new MemoryBackend(
                 new LDIFEntryReader(getClass().getResourceAsStream(getLDIFPath()))));
     }
@@ -132,6 +131,9 @@ public abstract class IdRepoTestBase extends PowerMockTestCase {
     @AfterClass
     public void tearDown() {
         idrepo.shutdown();
+        if (mockedWebtopNaming != null) {
+            mockedWebtopNaming.close();
+        }
     }
 
     protected abstract String getLDIFPath();

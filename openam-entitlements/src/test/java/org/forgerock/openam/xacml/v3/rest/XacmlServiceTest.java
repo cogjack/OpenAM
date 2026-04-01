@@ -40,13 +40,9 @@ import org.forgerock.openam.xacml.v3.DiffStatus;
 import org.forgerock.openam.xacml.v3.ImportStep;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 import org.restlet.Request;
 import org.restlet.Response;
 import org.restlet.data.Disposition;
@@ -69,8 +65,6 @@ import com.sun.identity.security.AdminTokenAction;
 import com.sun.identity.shared.Constants;
 import com.sun.identity.shared.debug.Debug;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({RestLog.class})
 public class XacmlServiceTest  {
 
     private static final ConcurrentMap<String, Object> REQUEST_ATTRIBUTES = new ConcurrentHashMap<String, Object>() {{
@@ -353,7 +347,7 @@ public class XacmlServiceTest  {
 
     @Test
     public void testPermissionsCheckSuccess() {
-        RestLog restLog = PowerMockito.mock(RestLog.class);
+        RestLog restLog = mock(RestLog.class);
 
         DelegationEvaluator evaluator = mock(DelegationEvaluator.class);
         XacmlService xacmlService = new XacmlService(importExport, adminTokenAction, this.debug, restLog, evaluator,
@@ -385,7 +379,7 @@ public class XacmlServiceTest  {
 
     @Test
     public void testPermissionsCheckFail() {
-        RestLog restLog = PowerMockito.mock(RestLog.class);
+        RestLog restLog = mock(RestLog.class);
 
         DelegationEvaluator evaluator = mock(DelegationEvaluator.class);
         XacmlService xacmlService = new XacmlService(importExport, adminTokenAction, this.debug, restLog, evaluator,
